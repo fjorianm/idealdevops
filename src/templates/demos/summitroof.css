@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Manrope:wght@400;500;600;700&display=swap');
+
+/* ===== SummitRoof — slate charcoal + crimson, bold & premium ===== */
+.t-roofa{
+  --k-bg:#111418;--k-bg2:#171b21;--k-card:#1c222b;--k-ink:#f1f3f6;--k-mut:#9aa3b0;--k-line:#2a313b;
+  --k-red:#E5484D;--k-red2:#ff6b6f;
+  background:var(--k-bg);color:var(--k-ink);
+  font-family:'Manrope',sans-serif;line-height:1.6;min-height:100vh;
+}
+.t-roofa *{box-sizing:border-box}
+.t-roofa .wrapk{max-width:1160px;margin:0 auto;padding:0 24px}
+.t-roofa a{color:inherit;text-decoration:none}
+.t-roofa h1,.t-roofa h2,.t-roofa h3,.t-roofa .disp{font-family:'Archivo',sans-serif;font-weight:900;letter-spacing:-1px;line-height:1.02}
+.t-roofa section{padding:88px 0}
+
+/* nav */
+.t-roofa .knav{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;position:sticky;top:0;z-index:20;background:rgba(17,20,24,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--k-line)}
+.t-roofa .klogo{font-family:'Archivo';font-weight:900;font-size:23px;display:flex;align-items:center;gap:9px;letter-spacing:-.5px}
+.t-roofa .klogo i{display:inline-block;width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-bottom:18px solid var(--k-red)}
+.t-roofa .klogo span{color:var(--k-red)}
+.t-roofa .knav-links{display:flex;gap:26px;align-items:center;font-size:15px;font-weight:600}
+.t-roofa .knav-links a:hover{color:var(--k-red2)}
+.t-roofa .kbtn{background:var(--k-red);color:#fff;font-family:'Manrope';font-weight:700;padding:12px 22px;border-radius:8px;border:none;cursor:pointer;font-size:15px;display:inline-flex;align-items:center;gap:8px;transition:background .2s, transform .2s, gap .2s;box-shadow:0 10px 26px -10px rgba(229,72,77,.7)}
+.t-roofa .kbtn:hover{background:var(--k-red2);transform:translateY(-2px);gap:12px}
+.t-roofa .kbtn-ghost{background:transparent;border:1px solid var(--k-line);box-shadow:none}
+.t-roofa .kbtn-ghost:hover{border-color:var(--k-red);background:transparent}
+@media(max-width:780px){.t-roofa .knav-links a:not(.kbtn){display:none}}
+
+/* hero */
+.t-roofa .khero{position:relative;overflow:hidden;min-height:84vh;display:flex;align-items:center;
+  background:linear-gradient(100deg, rgba(17,20,24,.97) 0%, rgba(17,20,24,.7) 50%, rgba(17,20,24,.25) 100%)}
+.t-roofa .khero-photo{position:absolute;inset:-12% 0;z-index:-1;will-change:transform}
+.t-roofa .khero-inner{padding:80px 0}
+.t-roofa .kpill{display:inline-flex;align-items:center;gap:8px;background:rgba(229,72,77,.14);border:1px solid var(--k-red);color:var(--k-red2);font-weight:700;font-size:13px;padding:7px 15px;border-radius:999px;margin-bottom:22px}
+.t-roofa .khero h1{font-size:clamp(46px,8vw,96px);max-width:16ch}
+.t-roofa .khero h1 em{color:var(--k-red);font-style:normal}
+.t-roofa .khero p{color:var(--k-mut);font-size:19px;max-width:50ch;margin-top:20px}
+.t-roofa .khero-cta{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
+.t-roofa .kstats{display:flex;gap:40px;margin-top:54px;flex-wrap:wrap}
+.t-roofa .kstats .n{font-family:'Archivo';font-weight:900;font-size:40px;color:#fff}
+.t-roofa .kstats .l{font-size:13px;color:var(--k-mut)}
+
+/* heading */
+.t-roofa .khead{margin-bottom:44px;max-width:640px}
+.t-roofa .khead span{color:var(--k-red);font-weight:800;letter-spacing:2px;font-size:13px;text-transform:uppercase}
+.t-roofa .khead h2{font-size:clamp(32px,5vw,56px);margin-top:10px}
+
+/* services */
+.t-roofa .kserv{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.t-roofa .kcard{background:var(--k-card);border:1px solid var(--k-line);border-radius:16px;padding:30px;display:flex;gap:18px;transition:transform .3s, border-color .3s, box-shadow .3s}
+.t-roofa .kcard:hover{transform:translateY(-5px);border-color:var(--k-red);box-shadow:0 30px 60px -34px rgba(0,0,0,.8)}
+.t-roofa .kcard .ic{font-size:34px;flex-shrink:0}
+.t-roofa .kcard h3{font-size:22px;letter-spacing:-.3px;font-weight:800}
+.t-roofa .kcard p{color:var(--k-mut);font-size:14.5px;margin-top:7px}
+@media(max-width:720px){.t-roofa .kserv{grid-template-columns:1fr}}
+
+/* financing band */
+.t-roofa .kfin{background:linear-gradient(120deg,var(--k-red),#b5333a);border-radius:22px;padding:46px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.t-roofa .kfin h2{color:#fff;font-size:clamp(26px,3.6vw,40px);max-width:18ch}
+.t-roofa .kfin p{color:#ffe1e2;margin-top:8px}
+
+/* gallery */
+.t-roofa .kgal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.t-roofa .ktile{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#222932,#171b21);cursor:pointer}
+.t-roofa .ktile img{transition:transform .5s}
+.t-roofa .ktile:hover img{transform:scale(1.08)}
+.t-roofa .ktile b{position:absolute;left:14px;bottom:12px;font-family:'Archivo';font-weight:800;font-size:14px;background:rgba(17,20,24,.7);padding:6px 12px;border-radius:6px}
+@media(max-width:720px){.t-roofa .kgal{grid-template-columns:repeat(2,1fr)}}
+
+/* warranty strip */
+.t-roofa .kwar{display:flex;gap:14px;flex-wrap:wrap}
+.t-roofa .kwar div{flex:1;min-width:180px;background:var(--k-card);border:1px solid var(--k-line);border-radius:14px;padding:24px}
+.t-roofa .kwar .big{font-family:'Archivo';font-weight:900;font-size:30px;color:var(--k-red2)}
+.t-roofa .kwar .s{color:var(--k-mut);font-size:14px;margin-top:4px}
+
+/* quote (PHP-backed) */
+.t-roofa .kquote{background:var(--k-bg2);border-top:1px solid var(--k-line)}
+.t-roofa .kbox{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+.t-roofa .kform{display:grid;gap:12px}
+.t-roofa .kform .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.t-roofa .kform input,.t-roofa .kform select,.t-roofa .kform textarea{background:var(--k-bg);border:1px solid var(--k-line);color:var(--k-ink);padding:13px 14px;border-radius:9px;font-family:'Manrope';font-size:15px}
+.t-roofa .kform input:focus,.t-roofa .kform select:focus,.t-roofa .kform textarea:focus{outline:none;border-color:var(--k-red)}
+.t-roofa .kstatus{font-size:14px;min-height:18px;font-weight:600}
+.t-roofa .kstatus.ok{color:#56d364}.t-roofa .kstatus.err{color:var(--k-red2)}
+@media(max-width:760px){.t-roofa .kbox{grid-template-columns:1fr;gap:30px}}
+
+/* footer */
+.t-roofa .kfoot{padding:34px 0;border-top:1px solid var(--k-line);color:var(--k-mut);font-size:14px}
+.t-roofa .kfoot .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}

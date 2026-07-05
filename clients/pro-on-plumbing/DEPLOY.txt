@@ -1,0 +1,90 @@
+Pro-On Plumbing Inc. — website + Pro Growth plan
+================================================
+Production deployment + testing guide (Plesk).
+>>> This file is for YOU. DELETE DEPLOY.txt from the server after deploying. <<<
+
+This folder is the COMPLETE site for pro-onplumbinginc.com — a fast, static,
+SEO-optimized website PLUS the Pro Growth plan back-end (lead system + AI assistant
++ instant estimator). No build step. Just upload.
+
+A ready-to-upload ZIP is also provided: ../pro-on-plumbing.zip
+
+
+FILES
+  index.html        The whole website: content + styles + AI chat widget + instant
+                    estimator. (Estimator prices live in the EST_RANGES object near the
+                    bottom of this file — edit freely; they're ballparks.)
+  favicon.svg       Browser tab icon.
+  logo.png          The Pro-On Plumbing logo (used in the nav).
+  robots.txt        Search-engine rules + sitemap pointer.
+  sitemap.xml       Page list for Google Search Console.
+  images/           carlogo.webp (van/hero), pipefixing.webp (manifold), bathroom.webp
+                    (rough-in) = the client's real work; plus licensed stock shots
+                    (bath-modern-1/2, commercial-pipes, fixture-faucet, clean-water)
+                    used in the gallery until more client photos arrive.
+  api/lead.php      SpeedLead "never miss a lead" — the quote form + estimator post here.
+  api/ai-agent.php  AI assistant proxy (Claude) behind the chat widget.
+  (_serve.mjs is a LOCAL preview helper only — do NOT upload it. It's excluded from the zip.)
+
+
+=== STEP 1 — UPLOAD ============================================================
+  1. Plesk > Files > open the target domain's httpdocs/ folder.
+  2. Upload pro-on-plumbing.zip and Extract it there (or upload the folder contents).
+     You should get: httpdocs/index.html, httpdocs/images/..., httpdocs/api/...
+  3. Visit the site — it renders 100% immediately. The steps below turn on the
+     live Growth-plan features (email/SMS/AI).
+
+
+=== STEP 2 — TEST SPEEDLEAD (your phone + email) ==============================
+  SpeedLead needs PHP + Mail (both ON by default in Plesk). To test it end-to-end:
+  1. Open api/lead.php and set:  const TEST_CC = 'youremail@gmail.com';
+     (every lead will also be CC'd to you, so you can test without bugging the client.)
+  2. On your PHONE, open the live site, scroll to "Request a free quote", fill it in
+     and submit (or use the instant estimator -> "Get my exact free quote").
+  3. Within seconds you should receive:
+        • the LEAD ALERT email (to info@pro-onplumbinginc.com + your TEST_CC), and
+        • if you entered an email in the form, the customer AUTO-REPLY.
+     The lead is also logged to api/leads.jsonl.
+  4. (Optional) Real SMS to the owner's phone: create a Twilio account, get a number,
+     then in Plesk > PHP Settings set env vars TWILIO_SID, TWILIO_TOKEN, TWILIO_FROM.
+     OWNER_SMS is already (647) 819-0999. Re-test and you'll get a text too.
+  5. When testing is done, clear TEST_CC back to '' for production.
+  Note: api/ must be WRITABLE by the web user (it writes leads.jsonl).
+
+
+=== STEP 3 — TURN ON THE AI ASSISTANT =========================================
+  The chat bubble already works using a built-in fallback brain (no key needed).
+  To make it fully conversational with Claude:
+  - Plesk > PHP Settings: set env var ANTHROPIC_API_KEY = sk-ant-...
+  - Default model is claude-opus-4-8. For a high-traffic public FAQ, switch the MODEL
+    constant in api/ai-agent.php to 'claude-haiku-4-5' (~5x cheaper).
+
+
+=== STEP 4 — GO LIVE + LOCAL SEO ==============================================
+  - Point pro-onplumbinginc.com at the site (host on your Plesk + DNS, or the client's host).
+  - Set OWNER_EMAIL in api/lead.php to the client's real inbox (already info@...).
+  - Google Business Profile: claim + verify at 7 The Donway E, North York — the #1
+    driver of local plumbing leads.
+  - Google Search Console: add the domain, submit sitemap.xml.
+  - Add a real og-image (1200x630) for nicer link previews (currently uses the van photo).
+
+TIP: To fully test EVERYTHING (lead emails + AI + estimator) before the domain is
+ready, upload this to a subdomain on your own idealdevops.com Plesk (PHP+Mail already
+work there) and test from your phone. Then move it to the client's domain.
+
+
+SEO — ALREADY BUILT IN
+  - <title> + meta description + keywords tuned for "plumber North York / GTA".
+  - Open Graph + Twitter cards (link previews use the van photo).
+  - JSON-LD "Plumber" structured data: name, address, phone, hours, geo, service areas
+    + service list — powers Google's local results / map pack.
+  - Semantic static HTML (Google reads everything), robots.txt + sitemap.xml,
+    mobile-first, fast, accessible.
+
+WHEN MORE CLIENT PHOTOS ARRIVE
+  - Replace the stock gallery tiles (bath-modern-1/2, fixture-faucet, commercial-pipes)
+    in images/ with real job photos; update the matching <img> in index.html.
+  - Confirm the "15+ years" hero stat and the business hours; edit if needed.
+  - The reviews on the page are SAMPLES — swap for real Google reviews.
+
+Website by IdealDevOps (idealdevops.com).

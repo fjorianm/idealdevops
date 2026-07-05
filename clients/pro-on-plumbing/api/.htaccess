@@ -1,0 +1,4 @@
+# Protect lead/customer data and logs from public access.
+<FilesMatch "\.(jsonl|json|log|sqlite|db)$">
+  Require all denied
+</FilesMatch>

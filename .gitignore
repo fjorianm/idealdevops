@@ -1,0 +1,14 @@
+node_modules/
+dist/
+*.local
+.DS_Store
+npm-debug.log*
+.vite/
+*.tsbuildinfo
+idealdevops-plesk.zip
+deploy/
+shot*.png
+shot*.mjs
+iv-*.png
+v-*.png
+.claude/settings.local.json
